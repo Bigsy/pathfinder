@@ -141,6 +141,7 @@ class PathfinderCompletionContributor : CompletionContributor() {
         override fun handleInsert(context: InsertionContext, item: LookupElement) {
             val document = context.document
             val startOffset = context.startOffset
+            val editor = context.editor
             
             // Find the @ symbol and any text after it to replace
             val text = document.text
@@ -161,7 +162,12 @@ class PathfinderCompletionContributor : CompletionContributor() {
             if (atSymbolOffset < startOffset) {
                 document.deleteString(atSymbolOffset, endOffset)
                 // Insert the path at the @ position
-                document.insertString(atSymbolOffset, item.lookupString)
+                val insertedPath = item.lookupString
+                document.insertString(atSymbolOffset, insertedPath)
+                
+                // Move caret to the end of the inserted path
+                val newCaretPosition = atSymbolOffset + insertedPath.length
+                editor.caretModel.moveToOffset(newCaretPosition)
             }
         }
     }
