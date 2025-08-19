@@ -1,0 +1,29 @@
+<idea-plugin>
+    <id>com.example.pathfinder</id>
+    <name>Pathfinder</name>
+    <vendor email="support@example.com" url="https://www.example.com">Example Company</vendor>
+
+    <description><![CDATA[
+    IntelliJ plugin for file path completion in Markdown files.
+    <br/>
+    Type @ in a Markdown file to trigger file path completion from your project.
+    ]]></description>
+
+    <!-- Product and plugin compatibility requirements -->
+    <depends>com.intellij.modules.platform</depends>
+    <depends>org.intellij.plugins.markdown</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Register the typed handler for @ trigger -->
+        <typedHandler implementation="com.example.pathfinder.PathfinderTypedHandler"/>
+        
+        <!-- Register the completion contributor -->
+        <completion.contributor 
+                language="Markdown"
+                implementationClass="com.example.pathfinder.PathfinderCompletionContributor"/>
+    </extensions>
+
+    <actions>
+        <!-- No actions needed for this plugin -->
+    </actions>
+</idea-plugin>
