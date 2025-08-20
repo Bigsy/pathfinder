@@ -18,7 +18,7 @@ kotlin {
 }
 
 intellij {
-    version.set("2023.2.5")
+    version.set("2024.1.4")
     type.set("IC") // Target IDE Platform
     
     plugins.set(listOf("org.intellij.plugins.markdown"))
@@ -35,8 +35,8 @@ tasks {
     }
 
     patchPluginXml {
-        sinceBuild.set("232")
-        untilBuild.set("241.*")
+        sinceBuild.set("241")
+        untilBuild.set("243.*")
     }
 
     signPlugin {

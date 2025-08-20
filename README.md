@@ -3,6 +3,8 @@
 A smart file path completion plugin for IntelliJ IDEA that makes it easy to reference project files in Markdown documentation.
 Useful if writing instructions for AI coding agents.
 
+https://plugins.jetbrains.com/plugin/28248-pathfinder
+
 ## Features
 
 - **Quick File Reference**: Type `@` in any Markdown file to trigger an intelligent file path completion dropdown
@@ -29,7 +31,7 @@ The main configuration file is located at @build.gradle.kts
 
 The source code can be found in @src/main/kotlin/
 ```
-
+@path
 ## Supported File Types
 
 Currently, the plugin only activates in Markdown files (`.md`). The completion list includes all file types in your project with appropriate icons:

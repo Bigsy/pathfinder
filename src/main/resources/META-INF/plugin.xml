@@ -1,7 +1,7 @@
 <idea-plugin>
-    <id>com.example.pathfinder</id>
+    <id>com.hedworth.pathfinder</id>
     <name>Pathfinder</name>
-    <vendor email="support@example.com" url="https://www.example.com">Example Company</vendor>
+    <vendor email="bill@hedworth.com" url="https://github.com/hedworth">Bill Hedworth</vendor>
 
     <description><![CDATA[
     IntelliJ plugin for file path completion in Markdown files.

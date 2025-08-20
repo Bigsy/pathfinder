@@ -1,0 +1,33 @@
+<svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pathfinder icon with @, grid and route">
+  <defs>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="80" height="80" rx="12" fill="#111419"/>
+
+  <!-- Map panel -->
+  <rect x="8" y="8" width="64" height="64" rx="12" fill="#1b1f26" filter="url(#softShadow)"/>
+
+  <!-- Grid -->
+  <g stroke="#2a2f37" stroke-width="6" stroke-linecap="round">
+    <line x1="26" y1="16" x2="26" y2="64"/>
+    <line x1="54" y1="16" x2="54" y2="64"/>
+    <line x1="16" y1="32" x2="64" y2="32"/>
+    <line x1="16" y1="58" x2="64" y2="58"/>
+  </g>
+
+  <!-- Route -->
+  <polyline points="24,50 46,34 58,22" fill="none" stroke="#ff4d3f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Waypoint nodes -->
+  <circle cx="24" cy="50" r="8.5" fill="#0d0f14"/>
+  <circle cx="58" cy="22" r="8.5" fill="#0d0f14"/>
+
+  <!-- @ symbol (uses system font; can convert to outlines if needed) -->
+  <text x="24" y="44" font-family="Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji" font-size="22" font-weight="700" fill="#8d97a5" opacity="0.95">
+    @
+  </text>
+</svg>
