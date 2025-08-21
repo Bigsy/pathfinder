@@ -7,6 +7,7 @@ import com.intellij.icons.AllIcons
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.roots.ProjectRootManager
 import com.intellij.openapi.vfs.VirtualFile
+import com.intellij.openapi.vfs.VfsUtil
 import com.intellij.patterns.PlatformPatterns
 import com.intellij.psi.search.FilenameIndex
 import com.intellij.psi.search.GlobalSearchScope
@@ -66,23 +67,22 @@ class PathfinderCompletionContributor : CompletionContributor() {
             val scope = GlobalSearchScope.projectScope(project)
             
             // Get all file names in the project
-            val allFileNames = try {
-                com.intellij.util.indexing.FileBasedIndex.getInstance()
-                    .getAllKeys(FilenameIndex.NAME, project)
-            } catch (e: Exception) {
-                // Fallback to empty set if there's an issue
-                emptySet<String>()
-            }
+            val allFileNames = mutableSetOf<String>()
+            
+            // Collect all file names from the project scope
+            FilenameIndex.processAllFileNames({ fileName ->
+                allFileNames.add(fileName)
+                true
+            }, scope, null)
             
             val projectBasePath = project.basePath
             val contentRoots = ProjectRootManager.getInstance(project).contentRoots
             
             for (fileName in allFileNames) {
                 try {
-                    val psiFiles = FilenameIndex.getFilesByName(project, fileName, scope)
+                    val virtualFiles = FilenameIndex.getVirtualFilesByName(fileName, scope)
                     
-                    for (psiFile in psiFiles) {
-                        val virtualFile = psiFile.virtualFile ?: continue
+                    for (virtualFile in virtualFiles) {
                         val relativePath = getRelativePath(virtualFile, contentRoots, projectBasePath) ?: continue
                         
                         val icon = getFileIcon(virtualFile)
@@ -103,7 +103,7 @@ class PathfinderCompletionContributor : CompletionContributor() {
         private fun getRelativePath(file: VirtualFile, contentRoots: Array<VirtualFile>, projectBasePath: String?): String? {
             // Try to get path relative to content roots
             for (root in contentRoots) {
-                val relativePath = com.intellij.openapi.vfs.VfsUtilCore.getRelativePath(file, root)
+                val relativePath = VfsUtil.getRelativePath(file, root)
                 if (relativePath != null) {
                     return relativePath
                 }
@@ -114,7 +114,7 @@ class PathfinderCompletionContributor : CompletionContributor() {
                 val projectBaseVirtualFile = com.intellij.openapi.vfs.LocalFileSystem.getInstance()
                     .findFileByPath(projectBasePath)
                 if (projectBaseVirtualFile != null) {
-                    return com.intellij.openapi.vfs.VfsUtilCore.getRelativePath(file, projectBaseVirtualFile)
+                    return VfsUtil.getRelativePath(file, projectBaseVirtualFile)
                 }
             }
             
@@ -158,15 +158,15 @@ class PathfinderCompletionContributor : CompletionContributor() {
                 endOffset++
             }
             
-            // Delete from @ symbol to the end of what was typed
+            // Delete from after @ symbol to the end of what was typed, keeping the @
             if (atSymbolOffset < startOffset) {
-                document.deleteString(atSymbolOffset, endOffset)
-                // Insert the path at the @ position
+                document.deleteString(atSymbolOffset + 1, endOffset)
+                // Insert the path after the @ symbol
                 val insertedPath = item.lookupString
-                document.insertString(atSymbolOffset, insertedPath)
+                document.insertString(atSymbolOffset + 1, insertedPath)
                 
                 // Move caret to the end of the inserted path
-                val newCaretPosition = atSymbolOffset + insertedPath.length
+                val newCaretPosition = atSymbolOffset + 1 + insertedPath.length
                 editor.caretModel.moveToOffset(newCaretPosition)
             }
         }
