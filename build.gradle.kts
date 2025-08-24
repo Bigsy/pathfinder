@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "com.example"
-version = "1.0.3"
+version = "1.0.4"
 
 repositories {
     mavenCentral()
@@ -18,7 +18,7 @@ kotlin {
 }
 
 intellij {
-    version.set("2024.1.4")
+    version.set("2024.1")
     type.set("IC") // Target IDE Platform
     
     plugins.set(listOf("org.intellij.plugins.markdown"))
@@ -36,6 +36,7 @@ tasks {
 
     patchPluginXml {
         sinceBuild.set("241")
+        untilBuild.set(provider { null })
     }
 
     signPlugin {
